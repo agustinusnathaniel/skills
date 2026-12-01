@@ -1,5 +1,15 @@
 # agustinusnathaniel-skills
 
+## 2.7.0
+
+### Minor Changes
+
+- [#53](https://github.com/agustinusnathaniel/skills/pull/53) [`e3c7a3b`](https://github.com/agustinusnathaniel/skills/commit/e3c7a3b9ef973ac3e1c9e06180650a588c45deee) Thanks [@agustinusnathaniel](https://github.com/agustinusnathaniel)! - `pull-request-readiness` never merges another open PR's branch in for its code (wait, or stack with the author's agreement), and lets a correctness finding stand when `challenge-every-guard` triage settles it with no code, noted as a known limit; `config-drift` edits runtime-stored values from the live production copy and compares code changes against it, and now triggers on feature flags and stored prompts; `challenge-every-guard` triggers when a review or bot finding asks for a guard or test, keeps retry attempts distinguishable from give-up, and records where rollback values are kept; `test-strategy` deletes tests of a library's own behavior; `pull-request-review` judges only its own points and says whether an old PR is still needed. Overflow in the longest skills moved into references.
+
+### Patch Changes
+
+- [#51](https://github.com/agustinusnathaniel/skills/pull/51) [`97af19e`](https://github.com/agustinusnathaniel/skills/commit/97af19e2907b8ec300c3ee22d95f5ef141d886ab) Thanks [@agustinusnathaniel](https://github.com/agustinusnathaniel)! - `pull-request-review` shapes each paste-ready comment as a question that names the concrete scenario (input, wrong result, who sees it) and its evidence, followed by a proposed fix in one to three sentences, and never re-raises a point the author already settled unless the code it concerns changed.
+
 ## 2.6.0
 
 ### Minor Changes
