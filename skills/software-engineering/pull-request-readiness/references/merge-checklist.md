@@ -1,6 +1,7 @@
 # Merge checklist
 
-Read this when preparing the merge and deploy steps for the user. Each PR's
+Read this when preparing the merge and deploy steps for the user, or when
+checking readiness where the repository uses feature flags. Each PR's
 checklist covers four parts.
 
 - **Pre-merge:** approvals still missing, unanswered questions from whoever
@@ -25,3 +26,11 @@ checklist covers four parts.
 - **Post-merge:** flags to turn on and in which environment, backfills or
   scripts to run (dry run first), what to watch and for how long, and
   follow-up PRs or tickets.
+
+## Flag checks
+
+Before marking a PR ready, establish whether it needs a flag, whether the flag
+exists, and whether it defaults to off. A flag already on for some users is
+not off for new behaviour: give that its own default-off flag. A change to an
+existing shared path is live as soon as it deploys, so it must be safe with
+the flag off.

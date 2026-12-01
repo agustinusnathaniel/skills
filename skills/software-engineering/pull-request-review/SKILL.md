@@ -17,7 +17,9 @@ user has not approved word for word.
 For a large change, read the tracker item and the design discussion, and
 judge the diff against the spec it implements rather than against your own
 design. Check whether other open PRs or comments already raise the point;
-never re-raise a settled point unless the code it concerns changed.
+never re-raise a settled point unless the code it concerns changed. For an old
+or overlapping PR, say whether it is still needed, superseded, or waiting on
+other work, citing the commit that decides it.
 
 ## Lead with must-fix findings
 
@@ -41,7 +43,8 @@ after the must-fix items, phrased as questions.
 
 Start with a one-line verdict: **LGTM**, **LGTM after a small fix**, or
 **needs changes**. When nothing is critical, say LGTM and stop, attaching any
-non-blocking notes to that verdict.
+non-blocking notes to that verdict. Judge only your own points: bot findings
+neither block the verdict nor get relayed to the author.
 
 For each finding give:
 

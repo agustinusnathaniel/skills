@@ -32,10 +32,13 @@ Question size, including test size; leave unrelated files alone and raise
 pre-existing cross-cutting problems separately. Split for risk:
 reviewability, blast radius, staged rollout.
 
-## Keep stacks correct
+## Keep branches and stacks correct
 
-For a stack of PRs, apply the [stack rules](references/stacks.md): where a
-fix lands, how each branch updates, what each body names, and merge order.
+The only branch to merge into yours is its base (in a stack, the branch
+below): never another open PR's branch for its code, nor the default branch
+when the PR targets another long-lived one. Where force pushes are blocked,
+those extra commits stay for good. For a stack, or when you need another open
+PR's code, apply the [stack rules](references/stacks.md).
 
 ## Make the body a contract
 
@@ -57,9 +60,7 @@ goes in backticks.
 
 Run every check before marking a PR ready or requesting review:
 
-- Synced with its own base branch, never the default branch when the PR
-  targets another long-lived one: the extra commits cannot be removed where
-  force pushes are blocked.
+- Synced with its own base branch.
 - Full affected suites pass at the current head, new or extended tests fail
   without the fix, and CI shows the new specs ran; a broken stack base can skip them.
   A green CI run at that head counts: cite it, and run locally only what CI
@@ -81,10 +82,8 @@ Run every check before marking a PR ready or requesting review:
   resolution.
 - When a PR has many reviewer points, one summary comment maps each point to
   the commit that addressed it, so reviewers can re-check in one pass.
-- Where the repository uses feature flags: whether one is needed, whether it
-  exists, whether it defaults to off. A flag already on for some users is not
-  off for new behaviour: give that its own default-off flag. A change to an existing shared path is
-  live as soon as it deploys, so it must be safe with the flag off.
+- Where the repository uses feature flags, the "Flag checks" in the
+  [merge checklist](references/merge-checklist.md) pass.
 - Quality gates the repository uses: an independent review of the diff from a
   clean checkout, the `challenge-every-guard` "Clean before review" pass,
   lint scoped to the diff against the PR base (without a base ref, some

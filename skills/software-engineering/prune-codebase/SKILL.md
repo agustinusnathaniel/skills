@@ -41,13 +41,10 @@ before dismissing major candidates.
 On the first pass, sweep every reduction class unprompted: ecosystem
 delegation, implementation simplification, comment triage, test
 deduplication, and inherited scaffold. Account for each with concrete
-candidates or an evidence-based retention reason.
-
-Inherited scaffold is what a starter template or fork brought in that the
-product never used: sample features, integrations, configuration, content,
-and the tests and docs presenting them as real, plus a fork's upstream keys,
-identifiers, and defaults. Delete unused capability rather than hardening it,
-and rewrite docs that present it as the product.
+candidates or an evidence-based retention reason. Before the sweep or
+rewriting a utility, read [reduction classes](references/reduction-classes.md):
+what counts as inherited scaffold, and how to ground and verify an ecosystem
+replacement.
 
 Derive a substantial production target in lines and percentage from those
 candidates, then proceed with authorized implementation. Formatting
@@ -59,14 +56,6 @@ restructure to the smallest unit with checks green before and after; a
 net-small diff that adds indirection, tables, or cross-module coupling is
 redistribution and gets reverted. Approved feature retirement is separate and
 does not count toward the target.
-
-Evaluate built-ins, existing dependencies, and established packages before
-rewriting utilities, counting replacement glue, error handling, concurrency,
-and ongoing costs. Ground each ecosystem candidate, and each claim that none
-exists, in a current registry, source, or official-docs lookup rather than
-memory, and record what was checked. Choose the lower ownership cost and
-verify its contract, including invalid inputs, side effects, and failure
-semantics.
 
 ## Implement and correct defects
 
@@ -80,13 +69,11 @@ for external quirks, invariants, and surprising behavior the code cannot
 express, and drop one a named test already pins. Comments your changes add
 meet the same bar.
 
-For behavior-sensitive reductions, gather representative real inputs before
-editing, including cases served by the mechanism being removed, and compare
-baseline and replacement on user outcomes such as search recall and ranking or
-detection accuracy; documented examples and mock-only tests do not establish
-parity. A measurable capability loss needs the user's explicit decision about
-that loss, not only permission to remove the implementation. Keep the
-mechanism or find a smaller replacement when preservation is unproven.
+Before a behavior-sensitive reduction, follow "Behavior-sensitive reductions"
+in [behavior parity](references/behavior-parity.md). A measurable capability
+loss needs the user's explicit decision about that loss, not only permission
+to remove the implementation. Keep the mechanism or find a smaller replacement
+when preservation is unproven.
 
 Correct encountered defects within scope when intended behavior is established
 and the fix can be verified, preferably by eliminating their causes. Distinguish
@@ -111,10 +98,8 @@ behavior, serialized shapes), compare baseline and replacement directly. Use exa
 representation is contractual; otherwise compare semantics and normalize only
 known nondeterminism.
 
-When CLI or integration flows change, exercise the affected journey through the
-built or published entry point in an isolated environment, as `test-strategy`'s
-"Prove behavior at the real boundary" describes, checking choices,
-cancellation, scope, and resulting state. Report unexercised paths as gaps.
+When CLI or integration flows change, follow "CLI and integration flows" in
+[behavior parity](references/behavior-parity.md).
 
 Add repeatable coverage at the smallest boundary that catches an uncovered
 regression risk. When replacing an implementation, reducing tests, or removing
