@@ -74,8 +74,9 @@ Run every check before marking a PR ready or requesting review:
   reviewers are applied across the PR, not only at the commented line.
   Correctness findings are fixed by default, and style suggestions stay the
   author's call; leaving a correctness finding as is needs evidence, given in
-  its thread, that it cannot occur. Approval bodies are read too, since
-  remarks hide in them.
+  its thread, that it cannot occur or, security aside, needs an unlikely chain
+  of events with a tolerable outcome (`challenge-every-guard`, "Triage each
+  guarded case"). Approval bodies are read too, since remarks hide in them.
 - Every review thread is answered, every part of each finding (draft replies
   with "On pushback" in `pull-request-review`),
   bot threads included, and resolved where the host requires conversation
