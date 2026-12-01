@@ -74,9 +74,10 @@ Run every check before marking a PR ready or requesting review:
   reviewers are applied across the PR, not only at the commented line.
   Correctness findings are fixed by default, and style suggestions stay the
   author's call; leaving a correctness finding as is needs evidence, given in
-  its thread, that it cannot occur or, security aside, needs an unlikely chain
-  of events with a tolerable outcome (`challenge-every-guard`, "Triage each
-  guarded case"). Approval bodies are read too, since remarks hide in them.
+  its thread, that it cannot occur or, outside security and trust boundaries,
+  needs an unlikely chain of events and leaves no user with wrong data, locked
+  out, or visibly broken (`challenge-every-guard`, "Triage each guarded
+  case"). Approval bodies hide remarks, so read them too.
 - Every review thread is answered, every part of each finding (draft replies
   with "On pushback" in `pull-request-review`),
   bot threads included, and resolved where the host requires conversation
@@ -90,10 +91,9 @@ Run every check before marking a PR ready or requesting review:
   lint scoped to the diff against the PR base (without a base ref, some
   linters check only uncommitted changes and report clean).
 
-Then read the merge box itself, and read it again after every push, not only
-before merge: a push or a merge from the base can drop an approval. Branch
-protection can require approvals or checks that a summary or API response
-does not name. Once everything is green, mark
+Then read the merge box itself, again after every push: a push or a merge
+from the base can drop an approval. Branch protection can require approvals or
+checks that no summary or API response names. Once everything is green, mark
 ready promptly; marking ready and requesting review stay the user's call
 unless they have delegated it.
 
