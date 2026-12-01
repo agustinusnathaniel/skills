@@ -73,11 +73,10 @@ Run every check before marking a PR ready or requesting review:
   later cleanup or simplification pass never undoes one. Lessons from earlier
   reviewers are applied across the PR, not only at the commented line.
   Correctness findings are fixed by default, and style suggestions stay the
-  author's call; leaving a correctness finding as is needs evidence, given in
-  its thread, that it cannot occur or, outside security and trust boundaries,
-  needs an unlikely chain of events and leaves no user with wrong data, locked
-  out, or visibly broken (`challenge-every-guard`, "Triage each guarded
-  case"). Approval bodies hide remarks, so read them too.
+  author's call. Leave a correctness finding as is only with evidence in its
+  thread that it cannot occur, or that `challenge-every-guard` ("Triage each
+  guarded case") settles it with no code; the latter also takes a known-limits
+  line in the body. Approval bodies hide remarks, so read them too.
 - Every review thread is answered, every part of each finding (draft replies
   with "On pushback" in `pull-request-review`),
   bot threads included, and resolved where the host requires conversation
