@@ -3,9 +3,9 @@ name: challenge-every-guard
 description: >
   Size defensive code to evidence and fit a change to the codebase it lands in.
   Use when a change adds guards, retries, locks, fallbacks, validation, or new
-  abstractions; when review rounds keep adding mechanism or a PR outgrows its
-  feature; or when reviewing a backend change to services, jobs, events, or
-  queries.
+  abstractions, or a review or bot finding asks for one of these or a test; when
+  review rounds keep adding mechanism or a PR outgrows its feature; or when
+  reviewing a backend change to services, jobs, events, or queries.
 ---
 
 # Challenge Every Guard
@@ -63,12 +63,8 @@ known-limits line if a reviewer raised it. That holds only when the outcome
 is tolerable: a case that would leave real users with wrong data, locked
 out, or visibly broken is **real** and gates launch, however rare.
 
-Before claiming a guard or fix covers a flow, list every caller performing the
-same side effect (open PRs included), every reader and writer of a changed key
-across services, sibling endpoints that need the same check, and every variant
-of the data it touches: kinds of the same record, aliases and primaries, mixed
-case, empty values. Say how existing and new records end up right, and name in
-the PR the paths it does not cover.
+Before claiming a guard or fix covers a flow, run the
+[coverage claim](references/backend-change-checklist.md#coverage-claims) list.
 
 Risks a person decides (confirmation, routing, timing, undo) belong in the
 written steps for running the operation (docs, a checklist, or the PR's
@@ -81,9 +77,6 @@ is coded or written down is the owner's decision.
 - **Check the plain write first.** When every writer derives the value from
   the current source of truth, an idempotent write converges under
   last-write-wins; it needs no lock and no "already done" check.
-- **One computation, one write.** Decide in memory with pure functions, then
-  write once or in idempotent batches, replacing loops of awaited writes with
-  re-check passes.
 - **Guard at the boundary, trust inside.** Validate where data enters, in a dry
   run or the UI where one exists; inner functions take it as given.
 - **Owner invariants are given.** When another team or service owns the
@@ -94,18 +87,13 @@ is coded or written down is the owner's decision.
   for in review only with their agreement.
 - **Reshape when a review round adds mechanism.** Two fixes failing on the
   same assumption mean the assumption is wrong; find it before adding a third.
-- **Swaps and optimizations lose no signal.** In a speed or cost change, or
-  when replacing a tool, library, or build step, every dropped check is shown
-  redundant or replaced, including what the old one did implicitly (type
-  checking during a build, environment validation, retries, timeouts,
-  serialization defaults). Name side costs up front.
 
-Preserve prior behaviour when refactoring. Before removing a guard or test,
-find why it was added (the commit and the regression it guards), which
-boundary or equivalent protection still enforces its invariant (check it
-against the relevant invalid inputs), and whether removing it starts a retry
-or redelivery loop. List destructive deletions for approval first. Which
-tests to keep is `test-strategy`'s call.
+## Removals and swaps
+
+Before refactoring, removing a guard or test, replacing a tool, library, or
+build step, or optimizing, apply the
+[removal and swap checks](references/removals-and-swaps.md): preserve prior
+behaviour, lose no signal.
 
 ## Clean before review
 

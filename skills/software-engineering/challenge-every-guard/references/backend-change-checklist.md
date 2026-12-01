@@ -1,7 +1,7 @@
 # Backend Change Checklist
 
-Failure classes that recur in backend review. Each item is a candidate, not a
-mandate: for every section the diff touches, record where the change handles
+Failure classes that recur in backend review. Each failure class is a
+candidate, not a mandate: for every section the diff touches, record where the change handles
 a **real** one or why an item does not apply.
 
 Related skills own neighbouring checks: `client-trust-boundary` for
@@ -9,8 +9,20 @@ caller-supplied ids and authorization, `config-drift` for whether a deploy
 or config change took effect, and `pull-request-readiness` ("Check readiness" and its merge checklist)
 for deploy order and feature flags.
 
+## Coverage claims
+
+Before claiming a guard or fix covers a flow, list every caller performing the
+same side effect (open PRs included), every reader and writer of a changed key
+across services, sibling endpoints that need the same check, and every variant
+of the data it touches: kinds of the same record, aliases and primaries, mixed
+case, empty values. Say how existing and new records end up right, and name in
+the PR the paths it does not cover.
+
 ## Writes to shared records
 
+- One computation, one write: decide in memory with pure functions, then write
+  once or in idempotent batches, replacing loops of awaited writes with
+  re-check passes.
 - Re-read the record from its source of truth before acting on it; a copy held
   elsewhere may be stale.
 - Treat a missing, failed, or empty input to a filter or safety check as
@@ -95,9 +107,11 @@ for deploy order and feature flags.
   at the error reporter, not only at your log calls.
 - Give every deliberately silent path (swallowed error, skip, give-up) a log
   line and a durable counter that a status or alert reads.
+- When a retry change alters an existing failure log or alert, its reader can
+  still tell a failed attempt from the final give-up.
 
 ## Rollback
 
-Rollback restores exactly what the forward change replaced, and states what
-happens to records created after it ran. A rollback that restores too much
-loses newer data.
+Rollback restores exactly what the forward change replaced, names where those
+replaced values are kept, and states what happens to records created after it
+ran. A rollback that restores too much loses newer data.

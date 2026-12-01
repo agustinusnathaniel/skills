@@ -57,19 +57,12 @@ boundary that would have caught it. Before calling a path unverifiable,
 attempt its cheapest real run (an isolated temporary project, a local or
 sandbox host) and report that attempt's failure.
 
-Substitute only what crosses the process boundary. Run storage for real, in
-memory or in a container, since mocks miss key-path, constraint, and
-partial-update semantics; a faithful in-memory implementation (in JavaScript,
-`fake-indexeddb`) is the next best when the real store cannot run. Stub the
-network at the request layer and fail on unhandled requests. Fakes behave like
-the dependency they replace, with its semantics, error codes, and API shapes.
-Take expected values from the real consumer (the config or routing table the
-system actually reads), not from the constant the code under test also reads;
-a self-consistent test cannot see drift. A test that needs a build fails with
-a build instruction when the artifact is missing, rather than silently
-skipping. Assert at the boundary that survives serialization (the response
-body, the serialized message payload, the arguments reaching a client), not
-the object one layer above it.
+Substitute only what crosses the process boundary. Take expected values from
+the real consumer (the config or routing table the system actually reads), not
+from the constant the code under test also reads; a self-consistent test
+cannot see drift. Before writing a test that substitutes storage, the network,
+or another dependency, needs a build, or asserts on serialized output, read
+[test fidelity](references/test-fidelity.md).
 
 ## Write and change tests
 
@@ -92,8 +85,8 @@ caught.
 
 Before replacing an implementation, a library, a build tool, or a test runner,
 pin today's output with a characterization test that passes before and after
-the swap; for the checks the old tool ran implicitly, see "Swaps and
-optimizations lose no signal" in `challenge-every-guard`.
+the swap; for the checks the old tool ran implicitly, see "Removals and
+swaps" in `challenge-every-guard`.
 
 Model-driven behavior (prompts, schemas, model or effort settings) is judged
 by an eval rather than unit tests: compare the current setting with each
@@ -105,10 +98,11 @@ in advance what result would stop the change.
 Every test you add names the production failure it catches and uses only
 inputs production can produce; say so in the PR description. Delete tests
 that are tautological (asserting a mock's output, a fake's behavior, or a
-logger's call shape), that cover states production cannot reach (remove the
-branch too, including when a coverage gate flags it), or that duplicate
-another test. Snapshots and change detectors without a defensible behavior
-contract fail the same bar. Keep a test that guards data
+logger's call shape), that test a library's own behavior (its queue retries or
+timeouts) rather than your use of it, that cover states production cannot
+reach (remove the branch too, including when a coverage gate flags it), or
+that duplicate another test. Snapshots and change detectors without a
+defensible behavior contract fail the same bar. Keep a test that guards data
 loss, account takeover, rollback, a stuck job, or a fixed production bug
 whenever no other test catches that failure. Remove any other existing test
 only when a named check at another boundary catches the same failure or its

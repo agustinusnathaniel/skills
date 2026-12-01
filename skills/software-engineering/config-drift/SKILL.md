@@ -2,10 +2,10 @@
 name: config-drift
 description: >
   Verify that a configuration change is what the running system actually uses.
-  Use when changing environment variables, build-time config, security headers
-  or CSP, service worker or update settings, hosting or platform config files,
-  or agent and tool config, and when a setting has no effect or a feature
-  silently stops working.
+  Use when changing environment variables, build-time config, feature flags,
+  stored prompts, security headers or CSP, service worker or update settings,
+  hosting or platform config files, or agent and tool config, and when a
+  setting has no effect or a feature silently stops working.
 ---
 
 # Config Drift
@@ -33,6 +33,14 @@ because the code reads the environment directly.
 
 Done when the consumer, its read timing, every source, and their precedence are
 named.
+
+## Start from the live value
+
+For a value stored at runtime (a prompt in a database, a feature flag, a
+settings row), start an edit from the live production copy, read with
+read-only access, not from staging's, which drifts. Before deploying a change
+to how code reads an existing one (key, attributes, default, value shape),
+compare it with the live value.
 
 ## Keep one source per value
 
