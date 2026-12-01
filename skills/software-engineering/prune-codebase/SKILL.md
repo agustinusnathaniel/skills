@@ -63,7 +63,7 @@ Preserve public contracts, security properties, and required
 performance. Before applying a repeated rewrite, validate it on every affected
 semantic variant (exception scope, cleanup, evaluation order, side effects),
 not one successful example. Before removing a defense, run the removal check in
-`challenge-every-guard` ("Preserve prior behaviour when refactoring").
+`challenge-every-guard` ("Removals and swaps").
 Triage comments with the code: delete what-comments; keep why-comments only
 for external quirks, invariants, and surprising behavior the code cannot
 express, and drop one a named test already pins. Comments your changes add

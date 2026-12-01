@@ -85,8 +85,8 @@ caught.
 
 Before replacing an implementation, a library, a build tool, or a test runner,
 pin today's output with a characterization test that passes before and after
-the swap; for the checks the old tool ran implicitly, see "Swaps and
-optimizations lose no signal" in `challenge-every-guard`.
+the swap; for the checks the old tool ran implicitly, see "Removals and
+swaps" in `challenge-every-guard`.
 
 Model-driven behavior (prompts, schemas, model or effort settings) is judged
 by an eval rather than unit tests: compare the current setting with each

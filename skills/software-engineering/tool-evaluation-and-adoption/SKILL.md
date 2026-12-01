@@ -95,7 +95,7 @@ Follow [references/install-compatibility.md](references/install-compatibility.md
    family, prefer aligning the family on one consistent release: regenerate
    the lockfile and adapt the code to the new API. Pin back only with a
    recorded reason.
-5. When the adoption replaces a tool, match what the old one did implicitly or record the intended change ("Swaps and optimizations lose no signal" in `challenge-every-guard`). Remove the old tool everywhere in the same change: dependencies, scripts, hooks, CI, editor settings, and docs.
+5. When the adoption replaces a tool, match what the old one did implicitly or record the intended change ("Removals and swaps" in `challenge-every-guard`). Remove the old tool everywhere in the same change: dependencies, scripts, hooks, CI, editor settings, and docs.
 
 Done when: the tool is installed from a verified source, configured, a smoke test confirms it works end to end, and no trace of a replaced tool remains.
 

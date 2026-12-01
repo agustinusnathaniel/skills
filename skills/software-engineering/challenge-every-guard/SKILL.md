@@ -3,7 +3,7 @@ name: challenge-every-guard
 description: >
   Size defensive code to evidence and fit a change to the codebase it lands in.
   Use when a change adds guards, retries, locks, fallbacks, validation, or new
-  abstractions, or a review or bot finding asks for one or for a test; when
+  abstractions, or a review or bot finding asks for one of these or a test; when
   review rounds keep adding mechanism or a PR outgrows its feature; or when
   reviewing a backend change to services, jobs, events, or queries.
 ---
