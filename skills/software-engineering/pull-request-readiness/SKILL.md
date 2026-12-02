@@ -10,51 +10,47 @@ description: >
 # Pull Request Readiness
 
 A PR is ready when a reviewer can approve it in one sitting and the user can
-merge it without discovering a new step afterward.
-
-For the wording of the title and body, use the repository's PR template or a
-PR-writing skill; this skill covers what the body must keep true.
+merge it with no step discovered afterward.
 
 ## Shape the PR list first
 
-Write the list of PRs before writing code, one purpose each, ordered so each
-merges safely on its own. Keep behaviour-free refactors and dead-code removal
-out of PRs that change behaviour, and give each redesign, or reversal of an
-earlier reviewed decision, its own PR.
+Write the PR list before coding, one purpose each, ordered so each merges
+safely on its own. Keep behaviour-free refactors and dead-code removal
+out of PRs that change behaviour; give each redesign, or reversal of an
+earlier reviewed decision, its own PR. Changes to shared behaviour
+(authentication, shared clients, retry strategy) never ride along with a
+feature.
 
-Changes to shared behaviour (authentication, shared clients, retry strategy)
-never ride along with a feature. A fix for unsafe live behaviour is a
-standalone hotfix on the base branch, never stacked on unmerged work.
-
-Before proposing a new PR, check whether an open PR already covers the scope.
-Fold a follow-up into an open PR only when it fits that PR's stated purpose.
-Question size, including test size; leave unrelated files alone and raise
-pre-existing cross-cutting problems separately. Split for risk:
-reviewability, blast radius, staged rollout.
+Before proposing a new PR, check whether an open PR covers the scope; fold a
+follow-up into it only when it fits that PR's stated purpose.
+Question size, including test size, and leave unrelated files alone; raise
+pre-existing cross-cutting problems separately. Split for reviewability,
+blast radius, and staged rollout.
 
 ## Keep branches and stacks correct
 
-The only branch to merge into yours is its base (in a stack, the branch
-below): never another open PR's branch for its code, nor the default branch
-when the PR targets another long-lived one. Where force pushes are blocked,
-those extra commits stay for good. For a stack, or when you need another open
-PR's code, apply the [stack rules](references/stacks.md).
+Merge into your branch only its base (in a stack, the branch below): never
+another open PR's branch for its code, nor the default branch when the PR
+targets another long-lived one. Where force pushes are blocked, those extra
+commits stay for good. For a stack, a hotfix for unsafe live
+behaviour, or another open PR's code, apply the
+[stack rules](references/stacks.md).
 
 ## Make the body a contract
 
-The body follows the repository's template, states the PR's size with
+This skill covers what the body keeps true; wording follows the repository's
+template or a PR-writing skill. The body states the PR's size with
 generated code counted separately so reviewers know what to read, and
 justifies anything new as "Copy the sibling first" in `challenge-every-guard`
-asks. When the change
-alters a shared command, route, or helper, it names every caller, workflow,
-and runbook that uses it and shows each still works. After a reviewer has
-reviewed or approved, a "Since review" section lists the commits added after
-the head they saw. When several
-people or agent sessions work on the same branch, it names the one who
-pushes. After any push, re-read the title and body against the new head and
-remove what is no longer true. Check that the body renders on the host (On
-GitHub: `gh api /markdown -f mode=gfm -F text=@body.md`); literal angle-bracket text
-goes in backticks.
+asks. When the change alters a shared command, route, or helper, it names
+every caller, workflow, and runbook that uses it and shows each still works.
+After a reviewer has reviewed or approved, a "Since review" section lists the
+commits added after the head they saw. When several people or agent sessions
+share the branch, it names the one who pushes. After any push, re-read
+the title and body against the new head and remove what is no longer true.
+Check that it renders on the host (On GitHub:
+`gh api /markdown -f mode=gfm -F text=@body.md`); put literal angle-bracket
+text in backticks.
 
 ## Check readiness
 
@@ -62,56 +58,58 @@ Run every check before marking a PR ready or requesting review:
 
 - Synced with its own base branch.
 - Full affected suites pass at the current head, new or extended tests fail
-  without the fix, and CI shows the new specs ran; a broken stack base can skip them.
-  A green CI run at that head counts: cite it, and run locally only what CI
-  does not cover.
+  without the fix, and CI shows the new specs ran; a broken stack base can
+  skip them. A green CI run at that head counts: cite it, and run locally
+  only what CI skips. When the best proof is blocked (no staging access, a flow
+  you cannot trigger), use the next best proof you can reach,
+  say so in the body, and add a post-deploy verification plan
+  ([merge checklist](references/merge-checklist.md), Post-merge).
 - Every CI check read, not only the summary. Some required checks do not
-  re-run when the base changes; re-trigger them the way the repository allows.
-- Every bot comment since the PR opened is read and triaged with evidence
-  against the code and the plan.
+  re-run when the base changes; re-trigger them.
+- Every bot comment since the PR opened is triaged against the code at the
+  current head: apply a suggestion whose premise holds, that fixes something
+  real, and adds no code. Decline with a file:line reason when the premise is
+  wrong, an existing pattern already does it your way, or it adds code
+  without a concrete case. A valid finding is never deferred because the
+  round was scoped.
 - Every request from every reviewer round still holds at the current head; a
-  later cleanup or simplification pass never undoes one. Lessons from earlier
-  reviewers are applied across the PR, not only at the commented line.
-  Correctness findings are fixed by default, and style suggestions stay the
-  author's call. Leave a correctness finding as is only with evidence in its
-  thread that it cannot occur, or that `challenge-every-guard` ("Triage each
-  guarded case") settles it with no code; the latter also takes a known-limits
-  line in the body. Approval bodies hide remarks, so read them too.
-- Every review thread is answered, every part of each finding (draft replies
-  with "On pushback" in `pull-request-review`),
-  bot threads included, and resolved where the host requires conversation
-  resolution.
-- When a PR has many reviewer points, one summary comment maps each point to
-  the commit that addressed it, so reviewers can re-check in one pass.
+  later cleanup never undoes one, and earlier reviewers' lessons apply
+  across the PR, not only at the commented line. Correctness findings are
+  fixed by default; style suggestions stay the author's call. Leave a
+  correctness finding as is only with evidence in its thread that it cannot
+  occur, or that `challenge-every-guard` ("Triage each guarded case") settles
+  it with no code, which also takes a known-limits line in the body. Approval
+  bodies hide remarks, so read them too.
+- Every review thread, bot threads included, is answered on every part of
+  each finding (draft replies with "On pushback" in `pull-request-review`)
+  and resolved where the host requires it. With many points, one summary
+  comment maps each to its fixing commit.
 - Where the repository uses feature flags, the "Flag checks" in the
   [merge checklist](references/merge-checklist.md) pass.
 - Quality gates the repository uses: an independent review of the diff from a
-  clean checkout, the `challenge-every-guard` "Clean before review" pass,
+  clean checkout, the `challenge-every-guard` "Clean before review" pass, and
   lint scoped to the diff against the PR base (without a base ref, some
   linters check only uncommitted changes and report clean).
 
-Then read the merge box itself, again after every push: a push or a merge
-from the base can drop an approval. Branch protection can require approvals or
-checks that no summary or API response names. Once everything is green, mark
+Then read the merge box itself after every push: a push or a base merge can
+drop an approval. Read each reviewer's current review
+state, not only threads: a "changes requested" review blocks even when every
+thread is resolved, bots included, so after pushing the fix re-request a
+stale bot review. Branch protection can require approvals or checks that no
+summary or API response names. Once everything is green, mark
 ready promptly; marking ready and requesting review stay the user's call
-unless they have delegated it.
+unless delegated.
 
 A PR that waits on a dependency, a proof, or another PR still opens ready,
-with "Merge after: <what>" in the body so review runs meanwhile, and every
-status lists what it waits for. Keep a PR draft only when review would be
-wasted: a deploy-only PR, or a problem not yet reproduced. To put an open PR
-on hold, convert it to draft and remove its requested reviewers; draft status
-alone leaves it in their queue.
+with "Merge after: <what>" in the body, and every status lists what it waits
+for. Draft and hold rules are in the
+[merge checklist](references/merge-checklist.md) ("Draft and hold").
 
 ## Hand over the merge checklist up front
 
 Before the user merges, give the complete
 [merge checklist](references/merge-checklist.md) for each PR in one message:
-pre-merge items, production asks, deploy order, and post-merge steps. Done
-when nothing about the merge depends on a step the user hears of only after
-merging.
-
-## Report
-
-State, per PR: its purpose, its position in any stack, each readiness check
-with its result, open items with who owns them, and the merge checklist.
+pre-merge items, production asks, deploy order, and post-merge steps, so
+nothing about the merge depends on a step the user hears of only after
+merging. Report per PR: its purpose, its position in any stack, each
+readiness check with its result, and open items with who owns them.

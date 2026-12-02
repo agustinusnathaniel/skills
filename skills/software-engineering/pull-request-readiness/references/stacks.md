@@ -27,3 +27,8 @@ own diff rebuilt on a fresh branch from the base, under a replacement PR.
 - Generated code goes in its own commit.
 - The body of each stacked PR names the PR it is stacked on.
 - Merge bottom-up.
+
+## Hotfixes
+
+A fix for unsafe live behaviour is a standalone hotfix on the base branch,
+never stacked on unmerged work.
