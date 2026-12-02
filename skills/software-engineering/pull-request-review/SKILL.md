@@ -36,6 +36,11 @@ Verify each finding against the code before drafting it. Do not judge data
 real or fake from its shape; check where it came from, and flag real personal
 data in fixtures.
 
+Each assumption the diff makes about another service (values it sends or
+filters on, what a state means there, timing, what teardown leaves behind)
+cites that service's code at file:line, or is marked "unverified against
+<service>". Never report a defect on an unverified assumption alone.
+
 Mark minor points as non-blocking rather than hiding them, in a separate group
 after the must-fix items, phrased as questions.
 
