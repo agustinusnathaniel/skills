@@ -69,8 +69,9 @@ transaction API is positional`. Each reference lists the usual fix per rule.
 
 ## Check
 
-Done when every file in the diff meets the references that cover it, except
-where the repository's rules or siblings decided otherwise. Without a linter,
-check the diff against them yourself; the ones easiest to miss are an options
-object past two parameters, named exports, kebab-case file names, `Array<T>`,
-`cause` on rethrow, and the 60-line function and 500-line file limits.
+Done when every file in the diff meets the references that cover it and the
+sibling and suppression rules above, except where the repository's rules or
+siblings decided otherwise. Without a linter, check the diff against them
+yourself; the ones easiest to miss are an options object past two parameters,
+named exports, kebab-case file names, `Array<T>`, `cause` on rethrow, and the
+60-line function and 500-line file limits.

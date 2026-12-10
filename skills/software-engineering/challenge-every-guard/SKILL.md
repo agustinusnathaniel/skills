@@ -28,14 +28,15 @@ the change.
 
 Before adding a route, queue, worker, auth scheme, state machine, or config
 mechanism, search for one already doing the job, middleware and environment
-toggles included. A copy or second one beside it is a finding: extend the
-original. "Defense in depth", "robustness", "a reviewer asked", "future
-providers", or a pre-existing failure do not justify it. Justify anything else
-new in the PR body (a dependency, an abstraction, an interface with one
-implementation, test infrastructure, a new service) or leave it out. Add no
-configuration, flag, or placeholder for a feature that does not exist yet, and
-no flag attribute, log field, header, or config key that nothing reads: name
-its reader, or leave it out and say so even when the task asked for it.
+toggles included. A second one beside it, like copied code, is a finding:
+extend the original. "Defense in depth", "robustness", "a reviewer asked",
+"future providers", or a pre-existing failure do not justify it. Justify
+anything else new in the PR body (a dependency, an abstraction, an interface
+with one implementation, test infrastructure, a new service) or leave it out.
+Add no configuration, flag, or placeholder for a feature that does not exist
+yet, and no flag attribute, log field, header, or config key that nothing
+reads: name its reader, or leave it out and say so even when the task asked for
+it.
 
 ## Triage each guarded case
 
@@ -80,9 +81,9 @@ is coded or written down is the owner's decision.
   run or the UI where one exists; inner functions take it as given.
 - **Owner invariants are given.** A data bug in another team's system is theirs
   to fix at the source, never yours to work around. Let that service reject
-  invalid input and treat the rejection as that item failing; a validator you
-  must port needs proof it matches the original. Drop a guard the owner asked
-  for in review only with their agreement.
+  invalid input and treat the rejection as that item failing instead of copying
+  its validator; a ported validator needs proof it matches. Drop a guard the
+  owner asked for in review only with their agreement.
 - **Reshape when a review round adds mechanism.** Two fixes failing on the
   same assumption mean the assumption is wrong; find it before adding a third.
 

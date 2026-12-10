@@ -38,10 +38,10 @@ action, and result. Look at every after screenshot; a number such as an
 overflow width or a row count is not evidence of what renders.
 
 When a change must not move its surroundings, also measure: record element
-boxes before and after across a wide scope, since the eye misses small shifts,
-and judge style drift only on the changed subtree. Resolve a failed
-measurement by fixing it, declaring the movement expected, or stating why the
-threshold allows it, never by dropping the finding.
+boxes before and after across a wide scope, since the eye misses small shifts.
+Any movement there counts; judge style drift only on the changed subtree.
+Resolve a failed measurement by fixing it, declaring the movement expected, or
+stating why the threshold allows it, never by dropping the finding.
 
 A screenshot alone does not prove keyboard behavior, authorization, or
 persisted effects. Keep artifacts small and redact credentials, session
