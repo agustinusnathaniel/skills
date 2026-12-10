@@ -36,10 +36,17 @@ Verify each finding against the code before drafting it. Do not judge data
 real or fake from its shape; check where it came from, and flag real personal
 data in fixtures.
 
+Never run the PR's head where your credentials are reachable: installing,
+testing, or importing it executes the author's code. Take build and test state
+from CI at that head, and name the run when a finding leans on it.
+
 Each assumption the diff makes about another service (values it sends or
 filters on, what a state means there, timing, what teardown leaves behind)
 cites that service's code at file:line, or is marked "unverified against
-<service>". Never report a defect on an unverified assumption alone.
+<service>". Never report a defect on an unverified assumption alone: when the
+deciding fact is outside the repository (deploy values, proxy or provider
+settings, browser behaviour), ask a question instead. Cap severity at the
+damage you can demonstrate.
 
 Mark minor points as non-blocking rather than hiding them, in a separate group
 after the must-fix items, phrased as questions.

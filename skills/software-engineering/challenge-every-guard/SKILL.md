@@ -15,28 +15,28 @@ supports, place them where the sibling code places them, and delete the rest.
 
 ## Copy the sibling first
 
-For every file the change touches, read three or more existing files of the
-same kind and match the majority shape: naming and placement, imports, test
+For every file the change touches, read enough existing files of the same kind
+to see the majority shape, and match it: naming and placement, imports, test
 setup, fakes and fixtures, assertions, errors and logging, wiring, helpers.
 When files disagree, follow the majority and name the minority drift instead
-of copying it.
-
-Before calling something "the convention", map the whole mechanism: every
-importer and layer, middleware and environment toggles, how similar features
-landed in git history, and the repository's contributor or agent instructions
-and PR template. Compare side by side with two or three sibling features and
-cite the line.
+of copying it. Cite the line behind any convention you claim.
 
 Prefer the platform's native option or a library the repository already uses
 over hand-rolled code. A service gets the security mechanisms its siblings
 have; adding or removing one is the owner's decision, not a side effect of
-the change. Justify anything new in the PR body (a dependency, a second
-configuration mechanism, an abstraction, an interface with one
-implementation, test infrastructure, a new service) or leave it out. Add no
-configuration, flag, or placeholder for a feature that does not exist yet,
-and no flag attribute, log field, header, or config key that nothing reads:
-name its reader, or leave it out and say so even when the task asked for it.
-Extend the original code rather than copying it.
+the change.
+
+Before adding a route, queue, worker, auth scheme, state machine, or config
+mechanism, search for one already doing the job, middleware and environment
+toggles included. A second one beside it, like copied code, is a finding:
+extend the original. "Defense in depth", "robustness", "a reviewer asked",
+"future providers", or a pre-existing failure do not justify it. Justify
+anything else new in the PR body (a dependency, an abstraction, an interface
+with one implementation, test infrastructure, a new service) or leave it out.
+Add no configuration, flag, or placeholder for a feature that does not exist
+yet, and no flag attribute, log field, header, or config key that nothing
+reads: name its reader, or leave it out and say so even when the task asked for
+it.
 
 ## Triage each guarded case
 
@@ -79,12 +79,11 @@ is coded or written down is the owner's decision.
   last-write-wins; it needs no lock and no "already done" check.
 - **Guard at the boundary, trust inside.** Validate where data enters, in a dry
   run or the UI where one exists; inner functions take it as given.
-- **Owner invariants are given.** When another team or service owns the
-  system, a data bug in it is theirs to fix at the source, never yours to work
-  around. Let that service reject invalid input and treat its rejection as
-  that item failing, rather than copying its validator; a validator you must
-  port needs proof it behaves like the original. Drop a guard the owner asked
-  for in review only with their agreement.
+- **Owner invariants are given.** A data bug in another team's system is theirs
+  to fix at the source, never yours to work around. Let that service reject
+  invalid input and treat the rejection as that item failing instead of copying
+  its validator; a ported validator needs proof it matches. Drop a guard the
+  owner asked for in review only with their agreement.
 - **Reshape when a review round adds mechanism.** Two fixes failing on the
   same assumption mean the assumption is wrong; find it before adding a third.
 
@@ -92,23 +91,23 @@ is coded or written down is the owner's decision.
 
 Before refactoring, removing a guard or test, replacing a tool, library, or
 build step, or optimizing, apply the
-[removal and swap checks](references/removals-and-swaps.md): preserve prior
-behaviour, lose no signal.
+[removal and swap checks](references/removals-and-swaps.md).
 
 ## Clean before review
 
 Remove hunks the PR's purpose does not need, comments that restate the code,
 try/catch around code that cannot throw or whose error the caller already
 handles, casts that silence the type checker, nesting deeper than the
-sibling's, exports and options no caller uses, and single-use helpers that
-add only indirection. Cite the caller count or sibling for each.
+sibling's, exports and options no caller uses, single-use helpers that add only
+indirection, functions that only forward, and the same wrap, convert, or guard
+repeated at call sites (do it once in the callee). Cite the caller count or
+sibling for each.
 
 ## Backend changes
 
 When the change touches services, background jobs, events, queries, or
-scripts, apply the [backend change checklist](references/backend-change-checklist.md):
-failure classes that recur in backend review, each tiered by evidence like
-any other guard.
+scripts, apply the [backend change checklist](references/backend-change-checklist.md),
+tiering each failure class by evidence.
 
 ## Report
 

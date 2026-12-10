@@ -34,6 +34,9 @@ the PR the paths it does not cover.
 - Put each checked precondition in the write's own condition, such as a
   conditional update or a `WHERE` clause. A separate read, then write, lets
   the state change between the two.
+- A lock gives exclusion, not a cooldown: "once per window after success"
+  needs its own dedupe record. Key the lock on the entity that owns the state
+  being changed, such as the balance holder, not whoever triggered the write.
 - Write only the fields that changed, or fence the write with a version;
   writing back a whole record or array read earlier overwrites concurrent
   edits. Change one array element with an atomic update matched on its old
