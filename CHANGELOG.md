@@ -1,5 +1,16 @@
 # agustinusnathaniel-skills
 
+## 2.9.0
+
+### Minor Changes
+
+- [#57](https://github.com/agustinusnathaniel/skills/pull/57) [`cd80b7e`](https://github.com/agustinusnathaniel/skills/commit/cd80b7e340b84b5753a049f2ec0497812ad2d98f) Thanks [@agustinusnathaniel](https://github.com/agustinusnathaniel)! - - `pull-request-readiness`: list setup outside the code separately, and give a behaviour change with no visual diff a live pass where a preview exists.
+  - `challenge-every-guard`: a new mechanism beside an existing one is a finding; flag forwarding functions and repeated adapters; a lock is not a cooldown.
+  - `pull-request-review`: never run the PR head with your credentials; cap severity at demonstrated damage.
+  - `client-trust-boundary`: prove telemetry scrubbing with synthetic values.
+  - `test-strategy`: benchmark guidance, a keep-the-test gate, and measured no-shift checks.
+  - `typescript-code-conventions`, `tool-evaluation-and-adoption`: shorter instructions.
+
 ## 2.8.0
 
 ### Minor Changes
