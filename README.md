@@ -24,7 +24,7 @@ A collection of agent skills for AI coding agents.
 | [react-app-structure](skills/software-engineering/react-app-structure/SKILL.md) | Place pages, routes, page logic, and API calls in a React web app, following the repository's layout first. |
 | [test-strategy](skills/software-engineering/test-strategy/SKILL.md) | Choose tests that pin meaningful behavior at the smallest useful boundary. |
 | [tool-evaluation-and-adoption](skills/software-engineering/tool-evaluation-and-adoption/SKILL.md) | Vet an open-source tool before adopting it: reconnaissance, security review, fit analysis, go/no-go verdict, verified install. |
-| [typescript-code-conventions](skills/software-engineering/typescript-code-conventions/SKILL.md) | Write TypeScript that fits the repository first: small signatures, early returns, Error objects with `cause`, named exports, and a self-check for repos without a linter. |
+| [typescript-code-conventions](skills/software-engineering/typescript-code-conventions/SKILL.md) | Write TypeScript that fits the repository first: small signatures, early returns, Error objects with `cause`, named exports, and a closing check for repos without a linter. |
 | [url-state](skills/software-engineering/url-state/SKILL.md) | Carry filters, pagination, and share links in the URL with a tested string round trip. |
 
 ### automation

@@ -55,7 +55,12 @@ short-lived, single-use tokens.
 ## Keep credentials out of telemetry
 
 Error reports, analytics events, and logs leave the trust boundary too. Strip
-tokens, decoded claims, and personal data before sending them. Docs for
+tokens, decoded claims, and personal data before sending them. A telemetry
+filter covers only the fields it names: span names, URL paths, error messages,
+thrown strings, and status details are separate channels that any
+instrumentation may fill. Allow only named fields, and prove the scrub: send
+synthetic sensitive values through a request and a failing job, then check the
+emitted events under the effective runtime config for their absence. Docs for
 security or infrastructure (agent instruction files, decision records,
 runbooks) state what is protected and how to operate it, never a working way
 around it.

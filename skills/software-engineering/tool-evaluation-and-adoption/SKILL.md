@@ -9,12 +9,10 @@ Assess the tool within the requested scope, then complete any authorized adoptio
 
 ## Scope Check
 
-Match the user's language to the scope before doing anything else:
-
-| User says | Scope |
-|-----------|-------|
-| "see if it fits", "check it out", "review this", "vet this", "is it good?", "can we use this?", "should we switch to / upgrade to X?" | Evaluate only — full analysis, deliver, wait for a decision |
-| "install this", "set it up", "go ahead", or equivalent | Install authorized — evaluation may be abbreviated, proceed to Step 7 after review |
+Evaluate only, unless the user asked to install or set up the tool: a question
+such as "should we switch or upgrade?" asks for evaluation. When installation
+is authorized, evaluation may be abbreviated; proceed to Step 7 after review.
+Otherwise deliver the full analysis and wait for a decision.
 
 Evaluate-only scope is read-only: do not install or run the tool, even "just
 to check". Cloning or fetching its source into an isolated directory for

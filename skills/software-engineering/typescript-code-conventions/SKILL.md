@@ -22,12 +22,12 @@ passes the linters that enforce them and reads like its neighbours.
 3. **The siblings.** Existing files of the same kind next to the change.
 4. **These conventions**, for whatever the first three leave open.
 
-Before writing, read the repository's agent instructions and lint config.
-For each file you touch, read three or more siblings and match the majority
-shape, as the `challenge-every-guard` skill's "Copy the sibling first"
-describes. Where the repository differs from a convention here, follow the
-repository and name the difference once in your summary. Existing code keeps
-its current shape unless the user asks for it to change.
+Before writing, read the repository's agent instructions and lint config. For
+each file you touch, match the majority shape of its siblings, as the
+`challenge-every-guard` skill's "Copy the sibling first" describes. Where the
+repository differs from a convention here, follow the repository and name the
+difference once in your summary. Existing code keeps its current shape unless
+the user asks for it to change.
 
 ## Framework contracts
 
@@ -53,8 +53,8 @@ itself:
 
 ## Conventions
 
-The self-check below lists the conventions. Each reference holds the reasons,
-the fixes, and the lint rule names:
+The conventions, with their reasons, fixes, and lint rule names, live in these
+references; read each one that covers what you are changing:
 [functions and control flow](references/functions-and-control-flow.md),
 [errors and async](references/errors-and-async.md),
 [types and modules](references/types-and-modules.md), and
@@ -67,36 +67,10 @@ for a framework contract only, and the suppression comment names the
 contract, for example `biome-ignore lint/complexity/useMaxParams: the
 transaction API is positional`. Each reference lists the usual fix per rule.
 
-## Self-check
+## Check
 
-Done when every item holds for every file in the diff, except where the
-repository's own rules or siblings decided otherwise. Each item reads: look
-for this; fix it this way.
-
-- A new file that differs from its siblings in name, location, exports, or
-  imports: reshape it to the majority sibling.
-- A function with three or more positional parameters: move them all into
-  one options object.
-- A function over 60 lines or a file over 500, tests included: split into
-  named helpers or sibling files.
-- A block without braces, an `else` after `return`, or a nested ternary:
-  add braces, return early, or extract a helper.
-- A `switch` without `default`, or `.forEach`: add the `default`, use
-  `for...of`.
-- A thrown non-`Error`, an `Error` without a message, or a rethrow without
-  `cause`: throw `new Error(message, { cause })`.
-- An `async` function with no `await`: drop `async`.
-- `any`, `!`, `@ts-ignore`, or `console.log`: narrow from `unknown`, check
-  and throw, fix the type, or log with `console.error` or `console.info`.
-- `T[]` for an array type: write `Array<T>`.
-- A type-only import without `import type`, a built-in without `node:`, or
-  a `../` import across folders: use `import type`, `node:`, or the `@/`
-  alias.
-- A default export outside a framework-loaded file, a barrel file, or a
-  file name not in kebab-case: export by name, import from the defining
-  module, rename the file.
-- In React: a component defined inside another, a hook in a condition, an
-  incomplete dependency list, an index key, or a `div` with a role where a
-  semantic element exists: apply [React](references/react.md).
-- A suppression you added that names no framework contract: remove it and
-  fix the code.
+Done when every file in the diff meets the references that cover it, except
+where the repository's rules or siblings decided otherwise. Without a linter,
+check the diff against them yourself; the ones easiest to miss are an options
+object past two parameters, named exports, kebab-case file names, `Array<T>`,
+`cause` on rethrow, and the 60-line function and 500-line file limits.

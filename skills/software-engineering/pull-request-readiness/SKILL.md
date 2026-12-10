@@ -38,17 +38,18 @@ behaviour, or another open PR's code, apply the
 
 ## Make the body a contract
 
-This skill covers what the body keeps true; wording follows the repository's
-template or a PR-writing skill. The body states the PR's size with
-generated code counted separately so reviewers know what to read, and
-justifies anything new as "Copy the sibling first" in `challenge-every-guard`
-asks. When the change alters a shared command, route, or helper, it names
-every caller, workflow, and runbook that uses it and shows each still works.
-After a reviewer has reviewed or approved, a "Since review" section lists the
-commits added after the head they saw. When several people or agent sessions
-share the branch, it names the one who pushes. After any push, re-read
-the title and body against the new head and remove what is no longer true.
-Check that it renders on the host (On GitHub:
+Wording follows the repository's template or a PR-writing skill. The body
+states the PR's size, generated code counted separately, and justifies anything
+new as "Copy the sibling first" in `challenge-every-guard` asks. When the
+change alters a shared command, route, or helper, it names every caller,
+workflow, and runbook that uses it and shows each still works. After a reviewer
+has reviewed or approved, a "Since review" section lists the commits added
+after the head they saw. Setup outside the code (env vars, secrets, flags,
+service accounts) gets its own numbered list in body and report: name, where
+set, who can set it, rollout timing, and whether it exists. When several people
+or agent sessions share the branch, it names the one who pushes. After any
+push, re-read the title and body against the new head and remove what is no
+longer true. Check it renders on the host (On GitHub:
 `gh api /markdown -f mode=gfm -F text=@body.md`); put literal angle-bracket
 text in backticks.
 
@@ -60,10 +61,12 @@ Run every check before marking a PR ready or requesting review:
 - Full affected suites pass at the current head, new or extended tests fail
   without the fix, and CI shows the new specs ran; a broken stack base can
   skip them. A green CI run at that head counts: cite it, and run locally
-  only what CI skips. When the best proof is blocked (no staging access, a flow
-  you cannot trigger), use the next best proof you can reach,
-  say so in the body, and add a post-deploy verification plan
+  only what CI skips. When the best proof is blocked, use the next best one you
+  can reach, say so in the body, and add a post-deploy verification plan
   ([merge checklist](references/merge-checklist.md), Post-merge).
+- A behaviour change with no visual diff still gets a live pass where PR
+  previews exist; "no visual change" is not evidence. Check evidence against what
+  reviewers ask for, not only the body's claims.
 - Every CI check read, not only the summary. Some required checks do not
   re-run when the base changes; re-trigger them.
 - Every bot comment since the PR opened is triaged against the code at the
@@ -91,14 +94,13 @@ Run every check before marking a PR ready or requesting review:
   lint scoped to the diff against the PR base (without a base ref, some
   linters check only uncommitted changes and report clean).
 
-Then read the merge box itself after every push: a push or a base merge can
-drop an approval. Read each reviewer's current review
-state, not only threads: a "changes requested" review blocks even when every
-thread is resolved, bots included, so after pushing the fix re-request a
-stale bot review. Branch protection can require approvals or checks that no
-summary or API response names. Once everything is green, mark
-ready promptly; marking ready and requesting review stay the user's call
-unless delegated.
+Read the merge box itself after every push: a push or a base merge can drop an
+approval. Read each reviewer's current state, not only threads: a "changes
+requested" review blocks even when every thread is resolved, bots included, so
+re-request a stale bot review after the fix. Branch protection can require
+approvals or checks that no summary or API response names. Once everything is
+green, mark ready promptly; marking ready and requesting review stay the user's
+call unless delegated.
 
 A PR that waits on a dependency, a proof, or another PR still opens ready,
 with "Merge after: <what>" in the body, and every status lists what it waits
@@ -108,8 +110,6 @@ for. Draft and hold rules are in the
 ## Hand over the merge checklist up front
 
 Before the user merges, give the complete
-[merge checklist](references/merge-checklist.md) for each PR in one message:
-pre-merge items, production asks, deploy order, and post-merge steps, so
-nothing about the merge depends on a step the user hears of only after
-merging. Report per PR: its purpose, its position in any stack, each
-readiness check with its result, and open items with who owns them.
+[merge checklist](references/merge-checklist.md) for each PR in one message.
+Report per PR: purpose, stack position, each readiness check's result, and open
+items with owners.

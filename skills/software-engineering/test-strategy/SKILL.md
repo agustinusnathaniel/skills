@@ -3,22 +3,19 @@ name: test-strategy
 description: >
   Choose what to test or verify for a change, and at which boundary. Use when
   reproducing a bug before fixing it, choosing unit, integration, or
-  end-to-end coverage, judging whether existing tests earn their keep, or
-  changing prompts, schemas, or model settings.
+  end-to-end coverage, judging whether existing tests earn their keep,
+  measuring a performance change, or changing prompts, schemas, or model
+  settings.
 ---
 
 # Test Strategy
 
 Choose the smallest test boundary that proves the observable behavior at risk.
-When a failure crosses system boundaries or only the assembled product can
-expose it, prefer repeatable end-to-end coverage that ends in a reproducible
-artifact over many unit tests, weighing its runtime and flakiness.
-
-## Establish the failure contract
-
-Before choosing checks or changing behavior, state the externally observable
-result and invariant at risk. Identify plausible failure modes, then select
-only the cases that expose a real gap at the chosen boundary.
+Name that behavior and its invariant first, and test only cases that expose a
+real gap at the boundary. When a failure crosses system boundaries or only the
+assembled product can expose it, prefer end-to-end coverage over many unit
+tests, weighing its runtime and flakiness: make the run repeatable and record
+its setup, action, expected result, and artifact location.
 
 ## Fail first
 
@@ -95,23 +92,26 @@ in advance what result would stop the change.
 
 ## Keep only tests that earn their place
 
-Every test you add names the production failure it catches and uses only
-inputs production can produce; say so in the PR description. Delete tests
-that are tautological (asserting a mock's output, a fake's behavior, or a
-logger's call shape), that test a library's own behavior (its queue retries or
-timeouts) rather than your use of it, that cover states production cannot
-reach (remove the branch too, including when a coverage gate flags it), or
-that duplicate another test. Snapshots and change detectors without a
-defensible behavior contract fail the same bar. Keep a test that guards data
-loss, account takeover, rollback, a stuck job, or a fixed production bug
-whenever no other test catches that failure. Remove any other existing test
-only when a named check at another boundary catches the same failure or its
-contract is obsolete; use the `prune-codebase` test audit when available.
+Every test you add names the production failure it catches and uses only inputs
+production can produce; say so in the PR description. Keep a test only if it
+survives two imagined edits: it fails when the behavior breaks and passes when
+only internals change. So drive the public interface, take expectations from
+the requirement, and assert the error type callers branch on, not its message.
+Delete tests that are tautological (asserting a mock's output, a fake's
+behavior, or a logger's call shape), that test a library's own behavior (its
+queue retries or timeouts) rather than your use of it, that cover states
+production cannot reach (remove the branch too, including when a coverage gate
+flags it), or that duplicate another test, and snapshots or change detectors
+with no behavior contract. Keep a test that guards data loss, account takeover,
+rollback, a stuck job, or a fixed production bug whenever no other test catches
+that failure. Remove any other existing test only when a named check at another
+boundary catches the same failure or its contract is obsolete; use the
+`prune-codebase` test audit when available.
 
-For complex behavior where end-to-end coverage is the chosen boundary, make
-the run repeatable and record its setup, action, expected observable result,
-and artifact location. For retried external effects, durable workflows, or
-compatibility risks, use
+Before acting on or reporting a speedup, regression, or benchmark figure, read
+[benchmarks](references/benchmarks.md).
+
+For retried external effects, durable workflows, or compatibility risks, use
 [workflow failure guidance](references/workflow-failures.md). For UI state
 changes involving navigation, multi-step flows, async state, permissions,
 sessions or accounts, or keyboard and focus, use
