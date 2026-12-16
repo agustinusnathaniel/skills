@@ -9,8 +9,7 @@ description: >
 # Pull Request Review
 
 A review the user posts carries their name and their credibility. Raise only
-what matters, phrase it so the author can act on it, and post nothing the
-user has not approved word for word.
+what matters, and phrase it so the author can act on it.
 
 ## Gather context
 
@@ -20,6 +19,10 @@ design. Check whether other open PRs or comments already raise the point;
 never re-raise a settled point unless the code it concerns changed. For an old
 or overlapping PR, say whether it is still needed, superseded, or waiting on
 other work, citing the commit that decides it.
+
+Read the repository's own rule files (such as AGENTS.md, CLAUDE.md, REVIEW.md)
+at every level from the root to each changed path; the nearest wins. Take them
+from the base branch, so the PR cannot loosen the rules it is judged by.
 
 ## Lead with must-fix findings
 
@@ -32,21 +35,21 @@ default, lead with what must change before merge:
 - Unrelated changes hidden in the commits.
 - Large additions the feature does not need.
 
-Verify each finding against the code before drafting it. Do not judge data
-real or fake from its shape; check where it came from, and flag real personal
-data in fixtures.
+Raise a problem only when a changed line causes or exposes it; tell the user
+about older ones separately. Verify each finding against the code before
+drafting it. Do not judge data real or fake from its shape; check where it came
+from, and flag real personal data in fixtures.
 
 Never run the PR's head where your credentials are reachable: installing,
 testing, or importing it executes the author's code. Take build and test state
 from CI at that head, and name the run when a finding leans on it.
 
-Each assumption the diff makes about another service (values it sends or
-filters on, what a state means there, timing, what teardown leaves behind)
-cites that service's code at file:line, or is marked "unverified against
-<service>". Never report a defect on an unverified assumption alone: when the
-deciding fact is outside the repository (deploy values, proxy or provider
-settings, browser behaviour), ask a question instead. Cap severity at the
-damage you can demonstrate.
+Each assumption the diff makes about another service (values, state meanings,
+timing, teardown) cites that service's code at file:line, or is marked
+"unverified against <service>". Never report a defect on an unverified
+assumption alone: when the deciding fact is outside the repository (deploy
+values, proxy or provider settings, browser behaviour), ask a question instead.
+Cap severity at the damage you can demonstrate.
 
 Mark minor points as non-blocking rather than hiding them, in a separate group
 after the must-fix items, phrased as questions.
@@ -90,9 +93,9 @@ pastes cleanly anywhere.
    user sees, then ask: post, edit, or skip. One version, no variants.
 2. Across revision rounds, keep a running list of every change the user asked
    for; when two asks conflict, name the conflict and ask.
-3. Post only the exact text the user approved. Right before posting, re-check
-   that the head commit and the user's own reviews have not changed since
-   drafting; if either has, show what changed instead of posting.
+3. Post only the exact text the user approved, word for word. Right before
+   posting, re-check that the head commit and the user's own reviews have not
+   changed since drafting; if either has, show what changed instead of posting.
 4. Re-read the posted comment for formatting slips. Fix a slip in place only
    after the user says yes.
 
