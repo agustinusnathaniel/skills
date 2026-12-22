@@ -1,5 +1,16 @@
 # agustinusnathaniel-skills
 
+## 2.10.0
+
+### Minor Changes
+
+- [#59](https://github.com/agustinusnathaniel/skills/pull/59) [`1719fcb`](https://github.com/agustinusnathaniel/skills/commit/1719fcba2fb7c494d90cc8074395c1d2ebd3956a) Thanks [@agustinusnathaniel](https://github.com/agustinusnathaniel)! - - `pull-request-readiness`: a review suggestion that adds behaviour beyond the PR's goal waits for real occurrences, and an ask to remove or disable what the PR ships goes to the user.
+  - `pull-request-review`: judge the PR by the repository's own rule files from the base branch, and raise only problems a changed line causes or exposes.
+
+- [#61](https://github.com/agustinusnathaniel/skills/pull/61) [`3c9ddcf`](https://github.com/agustinusnathaniel/skills/commit/3c9ddcff7cdc1d3de2a74306bb2436ec9a55766e) Thanks [@agustinusnathaniel](https://github.com/agustinusnathaniel)! - - `pull-request-review`: read the riskiest changed path first, list settings that cannot change after deploy as must-fix, and say what was left unchecked.
+  - `pull-request-readiness`: sort every review ask by the PR's goal, so what the goal needs is fixed in the PR and a person's extra behaviour goes to a linked follow-up.
+  - `autonomous-improvement-loop`: a recurring watch works out its targets on each run and ends when none remain.
+
 ## 2.9.0
 
 ### Minor Changes
