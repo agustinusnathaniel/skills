@@ -9,9 +9,6 @@ description: >
 
 # Pull Request Readiness
 
-A PR is ready when a reviewer can approve it in one sitting and the user can
-merge it with no step discovered afterward.
-
 ## Shape the PR list first
 
 Write the PR list before coding, one purpose each, ordered so each merges
@@ -29,11 +26,9 @@ blast radius, and staged rollout.
 
 ## Keep branches and stacks correct
 
-Merge into your branch only its base (in a stack, the branch below): never
-another open PR's branch for its code, nor the default branch when the PR
-targets another long-lived one. For a stack, a hotfix for unsafe live
-behaviour, or another open PR's code, apply the [stack
-rules](references/stacks.md).
+Merge into your branch only its base (in a stack, the branch below). For a
+stack, a hotfix for unsafe live behaviour, or another open PR's code, apply
+the [stack rules](references/stacks.md).
 
 ## Make the body a contract
 
@@ -64,26 +59,27 @@ Run every check before marking a PR ready or requesting review:
   can reach, say so in the body, and add a post-deploy verification plan
   ([merge checklist](references/merge-checklist.md), Post-merge).
 - A behaviour change with no visual diff still gets a live pass where PR
-  previews exist; "no visual change" is not evidence. Check evidence against what
-  reviewers ask for, not only the body's claims.
+  previews exist. Check evidence against what reviewers ask for, not only the
+  body's claims.
 - Every CI check read, not only the summary. Some required checks do not
   re-run when the base changes; re-trigger them.
+- Every ask is sorted by the PR's goal: its title and the problem in its body.
+  What the goal needs, and any bug in code this PR changes, is fixed in this
+  PR. A person's ask for behaviour the goal does not need goes to a follow-up
+  linked in its thread, never silently dropped; if they say it blocks this PR,
+  the user decides. An ask to remove, disable, or restrict what the PR ships is
+  the user's decision.
 - Every bot comment since the PR opened is triaged against the code at the
   current head: apply a suggestion whose premise holds, that fixes something
   real, and adds no code. Decline with a file:line reason when the premise is
   wrong, an existing pattern already does it your way, or it adds code without
-  a concrete case. Behaviour beyond the PR's goal (timeouts, retries, recovery)
-  waits for counted real occurrences, then gets a follow-up; a defect in the
-  changed code is fixed this round. An ask to remove, disable, or restrict what
-  the PR ships is the user's decision.
-- Every request from every reviewer round still holds at the current head,
-  later cleanups included; earlier reviewers' lessons apply across the PR, not
-  only at the commented line. Correctness findings are fixed by default; style
-  suggestions stay the author's call. Leave a correctness finding as is only
-  with evidence in its thread that it cannot occur, or that
-  `challenge-every-guard` ("Triage each guarded case") settles it with no code,
-  which also takes a known-limits line in the body. Approval bodies hide
-  remarks, so read them too.
+  a concrete case. A bot's ask for behaviour beyond the goal (timeouts,
+  retries, recovery) waits for counted real occurrences, then gets a follow-up.
+- Every fix from every reviewer round still holds at the current head, later
+  cleanups included; earlier reviewers' lessons apply across the PR, not only at
+  the commented line. Style suggestions stay the author's call. Leave a correctness finding as is only with evidence in its thread that
+  it cannot occur, or that `challenge-every-guard` ("Triage each guarded case")
+  settles it with no code, which also takes a known-limits line in the body.
 - Every review thread, bot threads included, is answered on every part of
   each finding (draft replies with "On pushback" in `pull-request-review`)
   and resolved where the host requires it. With many points, one summary
@@ -97,15 +93,16 @@ Run every check before marking a PR ready or requesting review:
 
 Read the merge box after every push: a push or a base merge can drop an
 approval, and some required approvals or checks appear nowhere else. Read each
-reviewer's current state, not only threads: a "changes requested" review blocks
-even when every thread is resolved, bots included, so re-request a stale bot
-review after the fix. Once green, mark ready promptly; marking
-ready and requesting review stay the user's call unless delegated.
+reviewer's current state and review body, not only threads: approval bodies
+hide remarks, and a "changes requested" review blocks even when every thread is
+resolved, bots included, so re-request a stale bot review after the fix. Once
+green, mark ready promptly; marking ready and requesting review stay the user's
+call unless delegated.
 
 A PR that waits on a dependency, a proof, or another PR still opens ready,
 with "Merge after: <what>" in the body, and every status lists what it waits
-for. Draft and hold rules are in the
-[merge checklist](references/merge-checklist.md) ("Draft and hold").
+for (draft and hold rules: [merge checklist](references/merge-checklist.md),
+"Draft and hold").
 
 ## Hand over the merge checklist up front
 
