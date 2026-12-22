@@ -8,6 +8,8 @@ description: >
 
 # Pull Request Review
 
+Raise only what matters.
+
 ## Gather context
 
 For a large change, read the tracker item and the design discussion, and
@@ -61,8 +63,8 @@ after the must-fix items, phrased as questions.
 
 Start with a one-line verdict: **LGTM**, **LGTM after a small fix**, or
 **needs changes**. When nothing is critical, say LGTM and stop, attaching any
-non-blocking notes to that verdict. Bot findings neither block the verdict
-nor get relayed to the author.
+non-blocking notes to that verdict. Judge only your own points: bot findings
+neither block the verdict nor get relayed to the author.
 
 When something material went unchecked (a suite not run, a consumer not
 read), say so in one line, even under LGTM, and never claim a check that did

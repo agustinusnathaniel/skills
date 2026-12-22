@@ -21,7 +21,7 @@ feature.
 Before proposing a new PR, check whether an open PR covers the scope; fold a
 follow-up into it only when it fits that PR's stated purpose.
 Question size, including test size, and leave unrelated files alone; raise
-pre-existing cross-cutting problems separately. Split for reviewability,
+pre-existing cross-cutting problems separately. Split for one-sitting review,
 blast radius, and staged rollout.
 
 ## Keep branches and stacks correct
@@ -58,14 +58,14 @@ Run every check before marking a PR ready or requesting review:
   only what CI skips. When the best proof is blocked, use the next best you
   can reach, say so in the body, and add a post-deploy verification plan
   ([merge checklist](references/merge-checklist.md), Post-merge).
-- A behaviour change with no visual diff still gets a live pass where PR
-  previews exist. Check evidence against what reviewers ask for, not only the
-  body's claims.
+- "No visual change" is not evidence: a behaviour change still gets a live pass
+  where PR previews exist. Check evidence against what reviewers ask for, not
+  only the body's claims.
 - Every CI check read, not only the summary. Some required checks do not
   re-run when the base changes; re-trigger them.
 - Every ask is sorted by the PR's goal: its title and the problem in its body.
-  What the goal needs, and any bug in code this PR changes, is fixed in this
-  PR. A person's ask for behaviour the goal does not need goes to a follow-up
+  What the goal needs, and any bug in code this PR changes, is fixed here. A
+  person's ask for behaviour the goal does not need goes to a follow-up
   linked in its thread, never silently dropped; if they say it blocks this PR,
   the user decides. An ask to remove, disable, or restrict what the PR ships is
   the user's decision.
@@ -75,11 +75,12 @@ Run every check before marking a PR ready or requesting review:
   wrong, an existing pattern already does it your way, or it adds code without
   a concrete case. A bot's ask for behaviour beyond the goal (timeouts,
   retries, recovery) waits for counted real occurrences, then gets a follow-up.
-- Every fix from every reviewer round still holds at the current head, later
-  cleanups included; earlier reviewers' lessons apply across the PR, not only at
-  the commented line. Style suggestions stay the author's call. Leave a correctness finding as is only with evidence in its thread that
-  it cannot occur, or that `challenge-every-guard` ("Triage each guarded case")
-  settles it with no code, which also takes a known-limits line in the body.
+- Every in-scope request from every reviewer round still holds at the current
+  head, later cleanups included; earlier reviewers' lessons apply across the PR,
+  not only at the commented line. Style suggestions stay the author's call. Leave
+  a correctness finding as is only with evidence in its thread that it cannot
+  occur, or that `challenge-every-guard` ("Triage each guarded case") settles it
+  with no code, which also takes a known-limits line in the body.
 - Every review thread, bot threads included, is answered on every part of
   each finding (draft replies with "On pushback" in `pull-request-review`)
   and resolved where the host requires it. With many points, one summary
@@ -101,8 +102,7 @@ call unless delegated.
 
 A PR that waits on a dependency, a proof, or another PR still opens ready,
 with "Merge after: <what>" in the body, and every status lists what it waits
-for (draft and hold rules: [merge checklist](references/merge-checklist.md),
-"Draft and hold").
+for (see [merge checklist](references/merge-checklist.md), "Draft and hold").
 
 ## Hand over the merge checklist up front
 

@@ -12,8 +12,8 @@ Each scheduled run fires a self-contained agent session. The scheduled prompt ca
 - Where to deliver the summary
 
 A recurring watch works out its targets on each run, never from a list fixed
-in its prompt, and ends when none remain: a frozen list keeps waking an agent
-for work that finished long ago.
+in its prompt, and stops its schedule when none remain: a frozen list keeps
+waking an agent for work that finished long ago.
 
 Pin the model on every agent job, so a change to the global default cannot silently move the loop onto a model it was never tested with. Spend an agent run only where judgment is needed.
 
@@ -39,7 +39,7 @@ Scheduled runs fail at three distinct layers — diagnose in this order:
 2. **Environment layer.** Missing CLIs, wrong binary versions, expired tokens, absent toolchains. Response: fix the environment, then re-run. Verify the forge CLI is installed and authenticated (`gh auth status` succeeds) and pin the coding-agent CLI version the loop was tested against.
 3. **Code layer.** Gate failures naming target files, red CI on the delivery's head SHA. Response: this is genuine iterate-mode work — fix it in the delivery.
 
-A red gate under concurrent load is suspect until re-run alone: contention timeouts are environment noise, not regressions.
+Done when: the failure is attributed to exactly one layer and the response matches that layer.
 
 ## Authenticate with least scope
 
