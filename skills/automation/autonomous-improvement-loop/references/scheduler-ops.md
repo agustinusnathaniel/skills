@@ -11,6 +11,10 @@ Each scheduled run fires a self-contained agent session. The scheduled prompt ca
 - Which coding-agent CLI to delegate implementation to
 - Where to deliver the summary
 
+A recurring watch works out its targets on each run, never from a list fixed
+in its prompt, and stops its schedule when none remain: a frozen list keeps
+waking an agent for work that finished long ago.
+
 Pin the model on every agent job, so a change to the global default cannot silently move the loop onto a model it was never tested with. Spend an agent run only where judgment is needed.
 
 Prefer a cadence with room to spare — the first cycle is the heaviest (scan plus create); later cycles are mostly check-and-iterate.
@@ -20,8 +24,6 @@ Done when: a fired run needs no interactive input to complete steps 1–5 of the
 ## Process targets sequentially
 
 One target per run, never parallel implementations in the same working tree. Concurrent suites in one tree produce false reds (temp-dir races, worker timeouts); concurrent runs across targets saturate CPU and turn spawn timeouts into phantom failures. When several scheduled runs fail at once, re-fire them one at a time and wait for each to finish.
-
-Done when: at most one implementation is active per working tree at any moment.
 
 ## Bound each target's time
 
@@ -36,8 +38,6 @@ Scheduled runs fail at three distinct layers — diagnose in this order:
 1. **Provider/scheduler layer.** Retried API errors, quota/rate-limit messages, broken streams, empty runs with zero changes after a cold start. Response: retry once; a second identical failure means wait for the next cycle, not rework the code.
 2. **Environment layer.** Missing CLIs, wrong binary versions, expired tokens, absent toolchains. Response: fix the environment, then re-run. Verify the forge CLI is installed and authenticated (`gh auth status` succeeds) and pin the coding-agent CLI version the loop was tested against.
 3. **Code layer.** Gate failures naming target files, red CI on the delivery's head SHA. Response: this is genuine iterate-mode work — fix it in the delivery.
-
-A red gate under concurrent load is suspect until re-run alone: contention timeouts are environment noise, not regressions.
 
 Done when: the failure is attributed to exactly one layer and the response matches that layer.
 
@@ -57,4 +57,4 @@ Done when: each rule cites its deliveries, and the next cycle's observe step rea
 
 Pause the schedule when: all in-flight work is delivered and no new improvements surface for two full rounds; the token or scheduler errors twice in a row at the provider layer; or the owner withdraws autonomous-change authorization. Pausing preserves state — resuming continues where it stopped, never restarts the scope.
 
-Done when: a paused loop names the condition that paused it and the state file is intact for resume.
+Done when: a paused loop names the condition that paused it.

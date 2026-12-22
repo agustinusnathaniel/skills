@@ -8,8 +8,7 @@ description: >
 
 # Pull Request Review
 
-A review the user posts carries their name and their credibility. Raise only
-what matters, and phrase it so the author can act on it.
+Raise only what matters.
 
 ## Gather context
 
@@ -24,6 +23,10 @@ Read the repository's own rule files (such as AGENTS.md, CLAUDE.md, REVIEW.md)
 at every level from the root to each changed path; the nearest wins. Take them
 from the base branch, so the PR cannot loosen the rules it is judged by.
 
+Once the PR's goal is clear, start at the changed path where a wrong result
+would matter most: trace one concrete input or event to its outcome and look
+for what would prevent a wrong one. Then read the rest of the diff.
+
 ## Lead with must-fix findings
 
 Follow the depth the user asks for (must-fix only, or a full review). By
@@ -34,6 +37,8 @@ default, lead with what must change before merge:
 - Breaking API or schema changes, irreversible migrations.
 - Unrelated changes hidden in the commits.
 - Large additions the feature does not need.
+- Wrong or missing settings that cannot change after deploy (a subscription
+  filter, an index, a public identifier), with the value to set.
 
 Raise a problem only when a changed line causes or exposes it; tell the user
 about older ones separately. Verify each finding against the code before
@@ -60,6 +65,10 @@ Start with a one-line verdict: **LGTM**, **LGTM after a small fix**, or
 **needs changes**. When nothing is critical, say LGTM and stop, attaching any
 non-blocking notes to that verdict. Judge only your own points: bot findings
 neither block the verdict nor get relayed to the author.
+
+When something material went unchecked (a suite not run, a consumer not
+read), say so in one line, even under LGTM, and never claim a check that did
+not happen.
 
 For each finding give:
 
