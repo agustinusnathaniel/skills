@@ -1,5 +1,12 @@
 # agustinusnathaniel-skills
 
+## 2.11.0
+
+### Minor Changes
+
+- [#62](https://github.com/agustinusnathaniel/skills/pull/62) [`c9fdbd2`](https://github.com/agustinusnathaniel/skills/commit/c9fdbd25cfb27551dda385349f12cd59a224d03f) Thanks [@agustinusnathaniel](https://github.com/agustinusnathaniel)! - - `pull-request-readiness`: load before calling a PR ready or mergeable, not only before marking it ready, and give one rule for every reviewer's suggestions.
+  - `test-strategy`: the one real or sandbox call for a remote-call change is sent by the code itself and checked for every field it reads.
+
 ## 2.10.0
 
 ### Minor Changes
