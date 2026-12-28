@@ -48,11 +48,12 @@ where it happens:
   that code.
 
 A concurrency fix needs real concurrency in its test, and a remote-call change
-one real or sandbox call where one exists. When a runtime error got past type
-checks, tests, and the build, add coverage for that class of failure at the
-boundary that would have caught it. Before calling a path unverifiable,
-attempt its cheapest real run (an isolated temporary project, a local or
-sandbox host) and report that attempt's failure.
+one real or sandbox call where one exists, sent by the code itself and checked
+for every field it reads. When a runtime error got past type checks, tests,
+and the build, add coverage for that class of failure at the boundary that
+would have caught it. Before calling a path unverifiable, attempt its cheapest
+real run (an isolated temporary project, a local or sandbox host) and report
+that attempt's failure.
 
 Substitute only what crosses the process boundary. Take expected values from
 the real consumer (the config or routing table the system actually reads), not
