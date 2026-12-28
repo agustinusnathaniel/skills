@@ -66,9 +66,9 @@ Run every check before marking a PR ready or requesting review:
 - Every ask is sorted by the PR's goal: its title and the problem in its body.
   What the goal needs, and any bug in code this PR changes, is fixed here. An
   ask for behaviour the goal does not need goes to a follow-up linked in its
-  thread, never silently dropped; if they say it blocks this PR, the user
-  decides. An ask to remove, disable, or restrict what the PR ships is the
-  user's decision.
+  thread, never silently dropped; if the reviewer says it blocks this PR, the
+  user decides. An ask to remove, disable, or restrict what the PR ships is
+  the user's decision.
 - Every suggestion is checked against the code at the current head: apply it
   when its premise holds and it fixes something real. Decline with a file:line
   reason when the premise is wrong, an existing pattern already does it your
